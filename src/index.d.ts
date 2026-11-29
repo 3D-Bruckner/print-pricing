@@ -22,6 +22,14 @@ export type PriceInput = {
 export type PriceParts = { material: number; time: number; multicolor: number; addOns: number; fee: number };
 
 export const RATES: Rates;
+/** The inputs the formulas read, besides the rates. */
+export type PriceInputs = { gramsPla: number; gramsPetg: number; printHours: number; multicolorShare: number };
+export type PriceFormula = { readonly name: "timePart" | "materialPart" | "single" | "multi" | "price"; readonly expression: string };
+/** The price as formulas, in order; the planner uses the same text. */
+export const PRICE_FORMULAS: readonly PriceFormula[];
+export function rateValues(rates?: Rates): Record<"ratePerKgPla" | "ratePerKgPetg" | "ratePerHour" | "rateOrderFee" | "rateMulticolorSurcharge", number>;
+export function evaluate(expression: string, names: Record<string, number>): number;
+export function priceValues(inputs: PriceInputs, rates?: Rates): Record<PriceFormula["name"], number> & Record<string, number>;
 export const ESTIMATE_SPREAD: number;
 export function multicolorPrice(singleColorPrice: number, rates?: Rates): number;
 export function exactPrice(input: PriceInput, rates?: Rates): number;

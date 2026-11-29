@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { customerPrice, estimateRange, exactPrice, multicolorPrice, priceParts, RATES, roundUpEuros } from "../src/index.js";
+import {
+  customerPrice,
+  estimateRange,
+  evaluate,
+  exactPrice,
+  multicolorPrice,
+  PRICE_FORMULAS,
+  priceParts,
+  priceValues,
+  RATES,
+  roundUpEuros,
+} from "../src/index.js";
 
 const print = { weightGrams: 87, printTimeMinutes: 180, multicolor: false, material: "PLA" };
 
@@ -65,4 +76,31 @@ test("every price is what the two earlier copies of the formula gave", () => {
           assert.equal(exact, before(weightGrams, printTimeMinutes, multicolor, kg));
           assert.equal(customerPrice({ weightGrams, printTimeMinutes, multicolor, material }), Math.max(1, Math.ceil(exact)));
         }
+});
+
+test("the formula is text, and the price is what that text gives", () => {
+  assert.deepEqual(
+    PRICE_FORMULAS.map((f) => f.name),
+    ["timePart", "materialPart", "single", "multi", "price"],
+  );
+  const v = priceValues({ gramsPla: 87, gramsPetg: 0, printHours: 3, multicolorShare: 1 });
+  assert.equal(v.price, exactPrice({ ...print, multicolor: true }));
+  assert.equal(v.single.toFixed(3), "8.915");
+});
+
+test("a print in both materials pays each at its own rate", () => {
+  const v = priceValues({ gramsPla: 100, gramsPetg: 20, printHours: 2, multicolorShare: 0 });
+  assert.equal(v.materialPart, 4.5 + 1);
+  assert.equal(v.price, 9.5);
+});
+
+test("a share of multi-colour prints mixes both prices", () => {
+  const v = priceValues({ gramsPla: 87, gramsPetg: 0, printHours: 3, multicolorShare: 0.5 });
+  assert.equal(v.price, (8.91 + 9.61) / 2);
+});
+
+test("the formulas need only arithmetic, parentheses and round", () => {
+  for (const f of PRICE_FORMULAS) assert.match(f.expression, /^[\w\s.+\-*/(),]+$/);
+  assert.throws(() => evaluate("1 +", {}), /expression/);
+  assert.throws(() => evaluate("nope * 2", {}), /nope/);
 });
