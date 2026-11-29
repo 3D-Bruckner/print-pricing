@@ -1,0 +1,270 @@
+{
+  "format": "planner-stream",
+  "version": 1,
+  "name": "3D print orders",
+  "definition": {
+    "variables": [
+      {
+        "key": "ordersPerMonth",
+        "label": "Orders per month",
+        "description": "Orders in the first month the value applies; its growth compounds from that month.",
+        "unit": "orders",
+        "default": 0,
+        "min": 0
+      },
+      {
+        "key": "ordersGrowthPerMonth",
+        "label": "Order growth per month",
+        "description": "Monthly growth of the order count, as a fraction (0.05 is 5 %).",
+        "unit": "fraction",
+        "default": 0,
+        "min": -1
+      },
+      {
+        "key": "gramsPlaPerOrder",
+        "label": "PLA per order",
+        "description": "Grams of PLA per order, flush waste included.",
+        "unit": "g",
+        "default": 100.8,
+        "min": 0
+      },
+      {
+        "key": "gramsPetgPerOrder",
+        "label": "PETG per order",
+        "description": "Grams of PETG per order, flush waste included.",
+        "unit": "g",
+        "default": 11.2,
+        "min": 0
+      },
+      {
+        "key": "printHoursPerOrder",
+        "label": "Print hours per order",
+        "description": "Print time per order.",
+        "unit": "h",
+        "default": 5,
+        "min": 0
+      },
+      {
+        "key": "multicolorShare",
+        "label": "Share in several colours",
+        "description": "Share of orders printed in several colours.",
+        "unit": "fraction",
+        "default": 0.1,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "key": "ratePerKgPla",
+        "label": "Price per kg of PLA",
+        "description": "Customer price per kg of PLA.",
+        "unit": "€",
+        "default": 45,
+        "min": 0
+      },
+      {
+        "key": "ratePerKgPetg",
+        "label": "Price per kg of PETG",
+        "description": "Customer price per kg of PETG.",
+        "unit": "€",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "key": "ratePerHour",
+        "label": "Price per print hour",
+        "description": "Customer price per print hour.",
+        "unit": "€",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "key": "rateOrderFee",
+        "label": "Fee per order",
+        "description": "Customer fee per order.",
+        "unit": "€",
+        "default": 2,
+        "min": 0
+      },
+      {
+        "key": "rateMulticolorSurcharge",
+        "label": "Multicolour surcharge",
+        "description": "Surcharge on multicolour orders, as a fraction.",
+        "unit": "fraction",
+        "default": 0.1,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "key": "costPerKgPla",
+        "label": "Cost per kg of PLA",
+        "description": "Purchase cost per kg of PLA.",
+        "unit": "€",
+        "default": 17,
+        "min": 0
+      },
+      {
+        "key": "costPerKgPetg",
+        "label": "Cost per kg of PETG",
+        "description": "Purchase cost per kg of PETG.",
+        "unit": "€",
+        "default": 19.7,
+        "min": 0
+      },
+      {
+        "key": "wasteShare",
+        "label": "Filament waste",
+        "description": "Share of the filament that ends up as waste.",
+        "unit": "fraction",
+        "default": 0.26,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "key": "powerWatts",
+        "label": "Printer power draw",
+        "description": "Average printer power draw.",
+        "unit": "W",
+        "default": 119,
+        "min": 0
+      },
+      {
+        "key": "electricityPerKwh",
+        "label": "Electricity per kWh",
+        "description": "Electricity price per kWh.",
+        "unit": "€",
+        "default": 0.343,
+        "min": 0
+      },
+      {
+        "key": "wearPerPrintHour",
+        "label": "Wear per print hour",
+        "description": "Wear and spare parts per print hour.",
+        "unit": "€",
+        "default": 0.2,
+        "min": 0
+      },
+      {
+        "key": "printerPrice",
+        "label": "Printer price",
+        "description": "Purchase price of one printer.",
+        "unit": "€",
+        "default": 423,
+        "min": 0
+      },
+      {
+        "key": "printerLifeHours",
+        "label": "Printer life",
+        "description": "Print hours one printer lasts.",
+        "unit": "h",
+        "default": 5000,
+        "min": 0
+      },
+      {
+        "key": "paymentFeeShare",
+        "label": "Payment fees",
+        "description": "Payment fees as a share of revenue.",
+        "unit": "fraction",
+        "default": 0.01,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "key": "fixedCostsPerMonth",
+        "label": "Fixed costs per month",
+        "description": "Fixed costs of this stream per month.",
+        "unit": "€",
+        "default": 4,
+        "min": 0
+      },
+      {
+        "key": "printers",
+        "label": "Printers",
+        "description": "Number of printers.",
+        "unit": "printers",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "key": "printerHoursPerDay",
+        "label": "Printer hours per day",
+        "description": "Hours per day one printer runs.",
+        "unit": "h",
+        "default": 12,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "key": "minutesPerOrder",
+        "label": "Hands-on minutes per order",
+        "description": "Hands-on minutes per order (packing, shipping, support).",
+        "unit": "min",
+        "default": 20,
+        "min": 0
+      }
+    ],
+    "goalVariable": "ordersPerMonth",
+    "unitWord": "orders",
+    "formulas": [
+      {
+        "name": "timePart",
+        "expression": "printHoursPerOrder * ratePerHour"
+      },
+      {
+        "name": "materialPart",
+        "expression": "gramsPlaPerOrder / 1000 * ratePerKgPla + gramsPetgPerOrder / 1000 * ratePerKgPetg"
+      },
+      {
+        "name": "single",
+        "expression": "materialPart + timePart + rateOrderFee"
+      },
+      {
+        "name": "multi",
+        "expression": "(single - rateOrderFee) * (1 + rateMulticolorSurcharge) + rateOrderFee"
+      },
+      {
+        "name": "revenuePerOrder",
+        "expression": "(1 - multicolorShare) * round(single, 2) + multicolorShare * round(multi, 2)"
+      },
+      {
+        "name": "filament",
+        "expression": "(gramsPlaPerOrder * costPerKgPla + gramsPetgPerOrder * costPerKgPetg) * (1 + wasteShare) / 1000"
+      },
+      {
+        "name": "perPrintHour",
+        "expression": "powerWatts / 1000 * electricityPerKwh + wearPerPrintHour + printerPrice / printerLifeHours"
+      },
+      {
+        "name": "variableCostPerOrder",
+        "expression": "filament + perPrintHour * printHoursPerOrder + revenuePerOrder * paymentFeeShare"
+      },
+      {
+        "name": "capacity",
+        "expression": "printHoursPerOrder > 0 ? printers * printerHoursPerDay * daysPerMonth / printHoursPerOrder : unlimited"
+      },
+      {
+        "name": "demand",
+        "expression": "grown(ordersPerMonth, ordersGrowthPerMonth)"
+      },
+      {
+        "name": "units",
+        "expression": "min(demand, capacity)"
+      },
+      {
+        "name": "revenue",
+        "expression": "units * revenuePerOrder"
+      },
+      {
+        "name": "costs",
+        "expression": "units * variableCostPerOrder + fixedCostsPerMonth"
+      },
+      {
+        "name": "hours",
+        "expression": "units * minutesPerOrder / 60"
+      },
+      {
+        "name": "capacityLimited",
+        "expression": "demand > capacity"
+      }
+    ]
+  }
+}
