@@ -16,6 +16,8 @@ priceParts(print); // { material: 2.25, time: 2, multicolor: 0, addOns: 1, fee: 
 - **Rounding:** customers see whole euros, rounded up. Quotes and invoices keep the exact amount.
 - **Rates:** `RATES` holds the selling rates. Every function takes other rates as its last argument.
 
+**The planner:** `planner/print-orders.json` is the print business as a stream template for the [planner](https://github.com/MarcelBruckner-Business/planner): import it in its add-stream form or with `add_stream`'s `template`. A test holds its price formulas to `exactPrice` and its rates to `RATES`.
+
 It has no dependencies and runs in a browser and on a server. Install it from a release tag:
 
 ```sh
