@@ -5,18 +5,18 @@ import { customerPrice, estimateRange, exactPrice, multicolorPrice, priceParts, 
 const print = { weightGrams: 87, printTimeMinutes: 180, multicolor: false, material: "PLA" };
 
 test("a single-colour print is filament, time and the order fee", () => {
-  assert.equal(exactPrice(print), 8.91); // 3.915 + 3 + 2 = 8.915, just below the half cent in floating point, as the earlier copies gave
-  assert.equal(customerPrice(print), 9);
+  assert.equal(exactPrice(print), 16.35); // 4.35 + 6 + 6
+  assert.equal(customerPrice(print), 17);
 });
 
 test("multi-colour adds 10 % to filament and time, not to the order fee", () => {
-  assert.equal(exactPrice({ ...print, multicolor: true }), 9.61); // 6.915 × 1.10 + 2 = 9.6065
+  assert.equal(exactPrice({ ...print, multicolor: true }), 17.39); // 10.35 × 1.10 + 6 = 17.385
 });
 
 test("the estimate is 12.5 % either way", () => {
   const e = estimateRange(print);
-  assert.equal(e.low.toFixed(2), "7.80");
-  assert.equal(e.high.toFixed(2), "10.03");
+  assert.equal(e.low.toFixed(2), "14.31");
+  assert.equal(e.high.toFixed(2), "18.39");
 });
 
 test("customers see whole euros rounded up, and an exact euro stays", () => {
@@ -31,11 +31,11 @@ test("add-ons count by quantity and stay outside the multi-colour surcharge", ()
     { pricePerPiece: 0.25, quantity: 4 },
     { pricePerPiece: 0.5, quantity: 1 },
   ];
-  assert.equal(exactPrice({ ...print, addOns }), 10.42); // 8.915 + 1.50
-  assert.equal(exactPrice({ ...print, multicolor: true, addOns }), 11.11); // 9.6065 + 1.50
+  assert.equal(exactPrice({ ...print, addOns }), 17.85); // 16.35 + 1.50
+  assert.equal(exactPrice({ ...print, multicolor: true, addOns }), 18.89); // 17.385 + 1.50
   const parts = priceParts({ ...print, multicolor: true, addOns });
   assert.equal(parts.addOns, 1.5);
-  assert.equal(parts.multicolor.toFixed(4), "0.6915");
+  assert.equal(parts.multicolor.toFixed(4), "1.0350");
 });
 
 test("the parts add up to the price", () => {
@@ -45,18 +45,18 @@ test("the parts add up to the price", () => {
 });
 
 test("other rates can be passed in", () => {
-  assert.equal(exactPrice(print, { ...RATES, perHour: 2 }), 11.92);
+  assert.equal(exactPrice(print, { ...RATES, perHour: 1 }), 13.35);
   assert.equal(multicolorPrice(12, { ...RATES, orderFee: 0, multicolorSurcharge: 0.5 }), 18);
 });
 
-test("every price is what the two earlier copies of the formula gave", () => {
+test("every price is filament, time and fee written out", () => {
   const before = (w, m, multi, kg) => {
-    const single = (w / 1000) * kg + (m / 60) * 1 + 2;
-    return Math.round((multi ? (single - 2) * 1.1 + 2 : single) * 100) / 100;
+    const single = (w / 1000) * kg + (m / 60) * 2 + 6;
+    return Math.round((multi ? (single - 6) * 1.1 + 6 : single) * 100) / 100;
   };
   for (const [material, kg] of [
-    ["PLA", 45],
-    ["PETG", 50],
+    ["PLA", 50],
+    ["PETG", 60],
   ])
     for (const multicolor of [false, true])
       for (let weightGrams = 1; weightGrams <= 1500; weightGrams += 7)

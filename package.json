@@ -1,6 +1,6 @@
 {
   "name": "print-pricing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The price of a 3D print from the slicer's weight and time, with multi-colour surcharge, add-ons and customer rounding.",
   "license": "Apache-2.0",
   "author": "Marcel Bruckner",
