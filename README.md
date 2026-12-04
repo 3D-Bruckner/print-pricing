@@ -7,9 +7,9 @@ import { customerPrice, exactPrice, priceParts } from "print-pricing";
 
 const print = { weightGrams: 50, printTimeMinutes: 120, multicolor: false, material: "PLA", addOns: [{ pricePerPiece: 0.25, quantity: 4 }] };
 
-exactPrice(print); // 7.25, for quotes and invoices
-customerPrice(print); // 8, rounded up to whole euros
-priceParts(print); // { material: 2.25, time: 2, multicolor: 0, addOns: 1, fee: 2 }
+exactPrice(print); // 13.5, for quotes and invoices
+customerPrice(print); // 14, rounded up to whole euros
+priceParts(print); // { material: 2.5, time: 4, multicolor: 0, addOns: 1, fee: 6 }
 ```
 
 - **The formula:** filament + time + multi-colour surcharge on those two + add-ons + order fee.

@@ -3,9 +3,9 @@
 
 /** The selling rates in euros. Keep them in step with the "(pro Kilo)", "Druckzeit (pro Stunde)" and "Auftragspauschale" products in Invoice Ninja. */
 export const RATES = Object.freeze({
-  perKg: Object.freeze({ PLA: 45, PETG: 50 }),
-  perHour: 1,
-  orderFee: 2,
+  perKg: Object.freeze({ PLA: 50, PETG: 60 }),
+  perHour: 2,
+  orderFee: 6,
   /** Added to filament and time for multi-colour prints: AMS wear and handling. Flush waste and colour-change time are already in the slicer's numbers. */
   multicolorSurcharge: 0.1,
 });
